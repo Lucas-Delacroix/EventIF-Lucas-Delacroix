@@ -1,0 +1,17 @@
+# Build
+target/
+build/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Ambiente
+.env
+
+# Documentos
+*.pdf
