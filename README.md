@@ -14,6 +14,7 @@ Trabalho final da disciplina **Tópicos em Java para a Web** - IFCE Campus Forta
 - Spring Data JPA / Hibernate
 - Spring Security 6
 - PostgreSQL 16
+- Flyway (migrações do banco)
 - Maven (com Maven Wrapper)
 - OpenPDF (certificado em PDF)
 
@@ -60,7 +61,7 @@ Para parar e apagar os dados: `docker compose down -v`.
 
 3. Acesse **http://localhost:8080**.
 
-As tabelas são criadas automaticamente pelo Hibernate (`ddl-auto=update`) e os dados de exemplo são carregados na primeira subida.
+As tabelas são criadas pelo Flyway a partir de `src/main/resources/db/migration` e os dados de exemplo são carregados na primeira subida.
 
 ## Variáveis de ambiente
 
@@ -111,10 +112,11 @@ src/main/java/br/edu/ifce/eventif
 ├── model/        Entidades JPA e enums
 ├── repository/   Interfaces Spring Data JPA
 ├── security/     SecurityConfig e UsuarioDetailsService
-└── service/      Regras de negócio e RegraNegocioException
+└── service/      Regras de negócio e exceções (RegraNegocioException, RecursoNaoEncontradoException)
 
 src/main/resources
 ├── application.properties
+├── db/migration/ Migrações do Flyway (criação das tabelas)
 └── templates/    Páginas Thymeleaf (fragments/layout.html com cabeçalho, menu e rodapé)
 ```
 
