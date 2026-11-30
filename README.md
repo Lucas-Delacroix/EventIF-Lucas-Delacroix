@@ -69,6 +69,7 @@ As tabelas são criadas automaticamente pelo Hibernate (`ddl-auto=update`) e os 
 | `DB_URL`      | `jdbc:postgresql://localhost:5432/eventif` | URL JDBC do PostgreSQL  |
 | `DB_USERNAME` | `eventif`                                  | Usuário do banco        |
 | `DB_PASSWORD` | `eventif`                                  | Senha do banco          |
+| `TZ`          | fuso do sistema                            | Fuso horário da aplicação (no Docker: `America/Fortaleza`) |
 
 No Docker essas variáveis já estão definidas no `docker-compose.yml`.
 
