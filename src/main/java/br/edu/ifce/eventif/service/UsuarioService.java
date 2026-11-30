@@ -30,12 +30,13 @@ public class UsuarioService {
 
     @Transactional
     public Usuario cadastrar(CadastroForm form) {
-        if (usuarioRepository.existsByEmail(form.getEmail())) {
+        String email = form.getEmail().trim().toLowerCase();
+        if (usuarioRepository.existsByEmail(email)) {
             throw new RegraNegocioException("Já existe uma conta com este email.");
         }
         Usuario usuario = new Usuario();
         usuario.setNome(form.getNome());
-        usuario.setEmail(form.getEmail());
+        usuario.setEmail(email);
         usuario.setSenha(passwordEncoder.encode(form.getSenha()));
         usuario.getPerfis().add(buscarPerfil(Perfil.PARTICIPANTE));
         return usuarioRepository.save(usuario);
