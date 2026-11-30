@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Entrar')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main class="container py-4" style="max-width: 420px">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <div th:if="${param.error}" class="alert alert-danger">Email ou senha inválidos.</div>
+    <div th:if="${param.logout}" class="alert alert-info">Você saiu do sistema.</div>
+
+    <h1 class="h3 mb-3">Entrar</h1>
+    <form th:action="@{/login}" method="post">
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" name="email" class="form-control" required autofocus>
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label">Senha</label>
+            <input type="password" id="password" name="password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-success w-100">Entrar</button>
+    </form>
+    <p class="mt-3 text-center">Não tem conta? <a th:href="@{/cadastro}">Cadastre-se</a></p>
+</main>
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>
