@@ -19,6 +19,7 @@ services:
       DB_URL: jdbc:postgresql://db:5432/eventif
       DB_USERNAME: eventif
       DB_PASSWORD: eventif
+      TZ: America/Fortaleza
     ports:
       - "8080:8080"
     depends_on:
