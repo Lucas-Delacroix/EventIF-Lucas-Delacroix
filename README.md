@@ -17,6 +17,7 @@ Trabalho final da disciplina **Tópicos em Java para a Web** - IFCE Campus Forta
 - Flyway (migrações do banco)
 - Maven (com Maven Wrapper)
 - OpenPDF (certificado em PDF)
+- JUnit 5 e Mockito (testes)
 
 ## Pré-requisitos
 
@@ -130,8 +131,22 @@ Spring Security responde com **403**.
 - **EX01** Lista de espera: quando as vagas acabam a inscrição entra na lista de espera; ao cancelar uma inscrição confirmada, a mais antiga da lista é promovida automaticamente.
 - **EX02** Não é permitido se inscrever em atividades com horários sobrepostos.
 - **EX03** Certificado em PDF (botão *Baixar PDF* na página do certificado).
+- **EX04** Testes automatizados com JUnit e Mockito para as regras dos services (ver abaixo).
 
-Não implementado: **EX04** (testes automatizados).
+## Testes
+
+Os testes ficam em `src/test/java` e não precisam do banco de dados:
+
+```bash
+./mvnw test
+```
+
+| Classe                | O que é testado                                                    |
+|-----------------------|--------------------------------------------------------------------|
+| `UsuarioServiceTest`  | Não permite cadastrar um email que já existe                       |
+| `EventoServiceTest`   | Não permite data de fim antes da data de início                    |
+| `InscricaoServiceTest`| Evento não publicado, inscrição duplicada, horário sobreposto, lista de espera e cancelamento após o início |
+| `AtividadeServiceTest`| Ao abrir uma vaga, só o primeiro da lista de espera é promovido    |
 
 ## Observações
 
