@@ -34,7 +34,7 @@
             <td th:text="${a.cargaHoraria} + 'h'">CH</td>
             <td th:text="${a.vagasRestantes > 0} ? ${a.vagasRestantes} : 'Esgotadas'">Vagas</td>
             <td class="text-end">
-                <div th:if="${evento.status.name() == 'PUBLICADO'}">
+                <div th:if="${evento.status.name() == 'PUBLICADO' and #temporals.createNow().isBefore(a.inicio)}">
                     <form sec:authorize="hasRole('PARTICIPANTE')"
                           th:action="@{/inscricoes/atividade/{id}(id=${a.id})}" method="post">
                         <button type="submit" class="btn btn-sm btn-success"
