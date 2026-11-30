@@ -1,5 +1,6 @@
 package br.edu.ifce.eventif.service;
 
+import br.edu.ifce.eventif.model.Atividade;
 import br.edu.ifce.eventif.model.Categoria;
 import br.edu.ifce.eventif.model.Evento;
 import br.edu.ifce.eventif.model.StatusEvento;
@@ -83,6 +84,7 @@ public class EventoService {
             evento.setOrganizador(usuarioService.buscarPorEmail(emailOrganizador));
         } else {
             evento = buscarDoOrganizador(dados.getId(), emailOrganizador);
+            validarAtividadesNoPeriodo(evento, dados);
         }
 
         evento.setTitulo(dados.getTitulo());
@@ -121,6 +123,16 @@ public class EventoService {
     private void validarDatas(Evento evento) {
         if (evento.getDataFim().isBefore(evento.getDataInicio())) {
             throw new RegraNegocioException("A data de fim deve ser igual ou posterior à data de início.");
+        }
+    }
+
+    private void validarAtividadesNoPeriodo(Evento evento, Evento dados) {
+        for (Atividade atividade : evento.getAtividades()) {
+            boolean comecaAntes = atividade.getInicio().toLocalDate().isBefore(dados.getDataInicio());
+            boolean terminaDepois = atividade.getFim().toLocalDate().isAfter(dados.getDataFim());
+            if (comecaAntes || terminaDepois) {
+                throw new RegraNegocioException("Existem atividades fora do novo período do evento.");
+            }
         }
     }
 }
