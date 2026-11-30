@@ -13,6 +13,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
@@ -31,6 +32,7 @@ public class Evento {
     private String titulo;
 
     @NotBlank(message = "Informe a descrição")
+    @Size(max = 2000, message = "A descrição deve ter no máximo 2000 caracteres")
     @Column(nullable = false, length = 2000)
     private String descricao;
 

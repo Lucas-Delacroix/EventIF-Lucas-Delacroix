@@ -41,7 +41,7 @@ public class EventoService {
     }
 
     public Page<Evento> listarPublicados(Long categoriaId, int pagina) {
-        Pageable pageable = PageRequest.of(pagina, EVENTOS_POR_PAGINA, Sort.by("dataInicio"));
+        Pageable pageable = PageRequest.of(Math.max(pagina, 0), EVENTOS_POR_PAGINA, Sort.by("dataInicio"));
         if (categoriaId == null) {
             return eventoRepository.findByStatus(StatusEvento.PUBLICADO, pageable);
         }
