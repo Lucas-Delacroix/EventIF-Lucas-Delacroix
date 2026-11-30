@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inscritos')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main class="container py-4">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <a th:href="@{/organizador/eventos/{id}/atividades(id=${atividade.evento.id})}" class="small">&larr; Atividades do evento</a>
+    <h1 class="h3 mt-3" th:text="${atividade.titulo}">Atividade</h1>
+    <p class="text-muted">
+        <span th:text="${atividade.evento.titulo}">Evento</span> &middot;
+        <span th:text="${#temporals.format(atividade.inicio, 'dd/MM/yyyy HH:mm')}">Horário</span> &middot;
+        Vagas restantes: <span th:text="${atividade.vagasRestantes} + ' / ' + ${atividade.vagas}">0</span>
+    </p>
+
+    <form th:action="@{/organizador/atividades/{id}/inscritos(id=${atividade.id})}" method="post">
+        <table class="table table-striped align-middle">
+            <thead>
+            <tr><th>Participante</th><th>Email</th><th>Situação</th><th class="text-center">Presente</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="i : ${inscricoes}">
+                <td th:text="${i.usuario.nome}">Nome</td>
+                <td th:text="${i.usuario.email}">Email</td>
+                <td>
+                    <span th:if="${i.listaEspera}" class="badge text-bg-warning">Lista de espera</span>
+                    <span th:unless="${i.listaEspera}" class="badge text-bg-success">Confirmada</span>
+                </td>
+                <td class="text-center">
+                    <input th:unless="${i.listaEspera}" type="checkbox" class="form-check-input"
+                           name="presentes" th:value="${i.id}" th:checked="${i.presente}">
+                </td>
+            </tr>
+            <tr th:if="${inscricoes.isEmpty()}">
+                <td colspan="4" class="text-muted">Nenhum inscrito nesta atividade.</td>
+            </tr>
+            </tbody>
+        </table>
+        <button th:unless="${inscricoes.isEmpty()}" type="submit" class="btn btn-success">Salvar presença</button>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

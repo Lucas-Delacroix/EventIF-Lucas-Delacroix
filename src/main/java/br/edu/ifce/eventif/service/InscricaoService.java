@@ -81,6 +81,20 @@ public class InscricaoService {
         return inscricaoRepository.findByUsuarioOrderByAtividadeInicioAsc(usuario);
     }
 
+    public List<Inscricao> listarInscritos(Long atividadeId, String emailOrganizador) {
+        Atividade atividade = atividadeService.buscarDoOrganizador(atividadeId, emailOrganizador);
+        return inscricaoRepository.findByAtividadeOrderByUsuarioNomeAsc(atividade);
+    }
+
+    @Transactional
+    public void registrarPresenca(Long atividadeId, List<Long> idsPresentes, String emailOrganizador) {
+        Atividade atividade = atividadeService.buscarDoOrganizador(atividadeId, emailOrganizador);
+        for (Inscricao inscricao : atividade.getInscricoes()) {
+            boolean marcado = idsPresentes.contains(inscricao.getId());
+            inscricao.setPresente(marcado && !inscricao.isListaEspera());
+        }
+    }
+
     private void promoverPrimeiroDaListaEspera(Atividade atividade) {
         inscricaoRepository.findFirstByAtividadeAndListaEsperaTrueOrderByDataHoraAsc(atividade)
                 .ifPresent(proxima -> proxima.setListaEspera(false));
