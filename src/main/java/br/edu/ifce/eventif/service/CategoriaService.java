@@ -31,7 +31,14 @@ public class CategoriaService {
     }
 
     @Transactional
-    public Categoria salvar(Categoria categoria) {
+    public Categoria salvar(Categoria dados) {
+        Categoria categoria;
+        if (dados.getId() == null) {
+            categoria = new Categoria();
+        } else {
+            categoria = buscarPorId(dados.getId());
+        }
+        categoria.setNome(dados.getNome());
         return categoriaRepository.save(categoria);
     }
 
