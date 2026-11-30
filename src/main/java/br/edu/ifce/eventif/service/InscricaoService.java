@@ -37,6 +37,9 @@ public class InscricaoService {
         if (atividade.getEvento().getStatus() != StatusEvento.PUBLICADO) {
             throw new RegraNegocioException("Só é possível se inscrever em atividades de eventos publicados.");
         }
+        if (!LocalDateTime.now().isBefore(atividade.getInicio())) {
+            throw new RegraNegocioException("As inscrições para esta atividade já foram encerradas.");
+        }
         if (inscricaoRepository.existsByUsuarioAndAtividade(usuario, atividade)) {
             throw new RegraNegocioException("Você já está inscrito nesta atividade.");
         }
