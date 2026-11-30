@@ -33,7 +33,16 @@
             <td th:text="${#temporals.format(a.inicio, 'dd/MM HH:mm')} + ' - ' + ${#temporals.format(a.fim, 'HH:mm')}">Horário</td>
             <td th:text="${a.cargaHoraria} + 'h'">CH</td>
             <td th:text="${a.vagasRestantes > 0} ? ${a.vagasRestantes} : 'Esgotadas'">Vagas</td>
-            <td class="text-end"></td>
+            <td class="text-end">
+                <div th:if="${evento.status.name() == 'PUBLICADO'}">
+                    <form sec:authorize="hasRole('PARTICIPANTE')"
+                          th:action="@{/inscricoes/atividade/{id}(id=${a.id})}" method="post">
+                        <button type="submit" class="btn btn-sm btn-success"
+                                th:text="${a.vagasRestantes > 0} ? 'Inscrever-se' : 'Entrar na lista de espera'">Inscrever-se</button>
+                    </form>
+                    <a sec:authorize="isAnonymous()" th:href="@{/login}" class="btn btn-sm btn-outline-success">Entre para se inscrever</a>
+                </div>
+            </td>
         </tr>
         <tr th:if="${evento.atividades.isEmpty()}">
             <td colspan="7" class="text-muted">Nenhuma atividade cadastrada.</td>

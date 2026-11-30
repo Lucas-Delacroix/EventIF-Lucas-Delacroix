@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Minhas inscrições')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main class="container py-4">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <h1 class="h3 mb-4">Minhas inscrições</h1>
+
+    <table class="table table-striped align-middle">
+        <thead>
+        <tr><th>Evento</th><th>Atividade</th><th>Horário</th><th>Situação</th><th>Presença</th><th class="text-end">Ações</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="i : ${inscricoes}">
+            <td>
+                <a th:href="@{/eventos/{id}(id=${i.atividade.evento.id})}" th:text="${i.atividade.evento.titulo}">Evento</a>
+            </td>
+            <td th:text="${i.atividade.titulo}">Atividade</td>
+            <td th:text="${#temporals.format(i.atividade.inicio, 'dd/MM/yyyy HH:mm')}">Horário</td>
+            <td>
+                <span th:if="${i.listaEspera}" class="badge text-bg-warning">Lista de espera</span>
+                <span th:unless="${i.listaEspera}" class="badge text-bg-success">Confirmada</span>
+            </td>
+            <td>
+                <span th:if="${i.presente}" class="badge text-bg-primary">Presente</span>
+                <span th:unless="${i.presente}" class="text-muted">&mdash;</span>
+            </td>
+            <td class="text-end text-nowrap">
+                <form th:action="@{/inscricoes/{id}/cancelar(id=${i.id})}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                            onclick="return confirm('Cancelar esta inscrição?')">Cancelar</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${inscricoes.isEmpty()}">
+            <td colspan="6" class="text-muted">Você ainda não se inscreveu em nenhuma atividade.</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>
