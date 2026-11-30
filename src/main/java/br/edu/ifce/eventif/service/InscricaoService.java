@@ -5,11 +5,9 @@ import br.edu.ifce.eventif.model.Inscricao;
 import br.edu.ifce.eventif.model.StatusEvento;
 import br.edu.ifce.eventif.model.Usuario;
 import br.edu.ifce.eventif.repository.InscricaoRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -96,6 +94,6 @@ public class InscricaoService {
 
     private Inscricao buscarPorId(Long id) {
         return inscricaoRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Inscrição não encontrada."));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Inscrição não encontrada."));
     }
 }

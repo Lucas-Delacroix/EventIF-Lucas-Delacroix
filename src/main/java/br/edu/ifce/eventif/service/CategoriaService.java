@@ -3,10 +3,8 @@ package br.edu.ifce.eventif.service;
 import br.edu.ifce.eventif.model.Categoria;
 import br.edu.ifce.eventif.repository.CategoriaRepository;
 import br.edu.ifce.eventif.repository.EventoRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -27,7 +25,7 @@ public class CategoriaService {
 
     public Categoria buscarPorId(Long id) {
         return categoriaRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Categoria não encontrada."));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Categoria não encontrada."));
     }
 
     @Transactional

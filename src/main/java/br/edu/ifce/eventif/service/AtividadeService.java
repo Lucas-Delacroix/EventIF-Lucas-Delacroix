@@ -4,10 +4,8 @@ import br.edu.ifce.eventif.model.Atividade;
 import br.edu.ifce.eventif.model.Evento;
 import br.edu.ifce.eventif.model.Inscricao;
 import br.edu.ifce.eventif.repository.AtividadeRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class AtividadeService {
@@ -22,7 +20,7 @@ public class AtividadeService {
 
     public Atividade buscarPorId(Long id) {
         return atividadeRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Atividade não encontrada."));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Atividade não encontrada."));
     }
 
     public Atividade buscarDoOrganizador(Long id, String emailOrganizador) {

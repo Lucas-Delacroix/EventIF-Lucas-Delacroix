@@ -1,9 +1,9 @@
 package br.edu.ifce.eventif.controller;
 
 import br.edu.ifce.eventif.service.CertificadoService;
+import br.edu.ifce.eventif.service.RecursoNaoEncontradoException;
 import br.edu.ifce.eventif.service.RegraNegocioException;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -11,7 +11,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.security.Principal;
@@ -44,7 +43,7 @@ public class CertificadoController {
         try {
             pdf = certificadoService.gerarPdf(eventoId, principal.getName());
         } catch (RegraNegocioException e) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
+            throw new RecursoNaoEncontradoException(e.getMessage());
         }
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_PDF)
