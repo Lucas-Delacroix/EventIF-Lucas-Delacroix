@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Certificado')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main class="container py-4" th:with="evento=${certificado.evento}">
+    <div class="d-flex gap-2 mb-4 no-print">
+        <a th:href="@{/inscricoes}" class="btn btn-outline-secondary">&larr; Minhas inscrições</a>
+        <button type="button" class="btn btn-success" onclick="window.print()">Imprimir</button>
+        <a th:href="@{/certificados/{id}/pdf(id=${evento.id})}" class="btn btn-outline-success">Baixar PDF</a>
+    </div>
+
+    <div class="border border-3 border-success p-5 text-center">
+        <h1 class="display-5 mb-4">CERTIFICADO</h1>
+        <p class="fs-5">
+            Certificamos que <strong th:text="${certificado.nomeParticipante}">Nome</strong>
+            participou do evento <strong th:text="${evento.titulo}">Evento</strong>,
+            realizado em <span th:text="${evento.local}">Local</span>
+            de <span th:text="${#temporals.format(evento.dataInicio, 'dd/MM/yyyy')}">início</span>
+            a <span th:text="${#temporals.format(evento.dataFim, 'dd/MM/yyyy')}">fim</span>,
+            com carga horária total de <strong th:text="${certificado.cargaHorariaTotal} + ' horas'">0 horas</strong>.
+        </p>
+
+        <h2 class="h5 mt-4">Atividades com presença</h2>
+        <table class="table table-sm mx-auto" style="max-width: 600px">
+            <tbody>
+            <tr th:each="a : ${certificado.atividades}">
+                <td class="text-start" th:text="${a.titulo}">Atividade</td>
+                <td th:text="${a.tipo}">Tipo</td>
+                <td class="text-end" th:text="${a.cargaHoraria} + 'h'">0h</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

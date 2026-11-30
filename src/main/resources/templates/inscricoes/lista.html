@@ -27,6 +27,9 @@
                 <span th:unless="${i.presente}" class="text-muted">&mdash;</span>
             </td>
             <td class="text-end text-nowrap">
+                <a th:if="${i.presente and i.atividade.evento.status.name() == 'ENCERRADO'}"
+                   th:href="@{/certificados/{id}(id=${i.atividade.evento.id})}"
+                   class="btn btn-sm btn-outline-primary">Certificado</a>
                 <form th:action="@{/inscricoes/{id}/cancelar(id=${i.id})}" method="post" class="d-inline">
                     <button type="submit" class="btn btn-sm btn-outline-danger"
                             onclick="return confirm('Cancelar esta inscrição?')">Cancelar</button>
