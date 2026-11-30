@@ -33,7 +33,6 @@ public class AtividadeService {
     @Transactional
     public Atividade salvar(Long eventoId, Atividade dados, String emailOrganizador) {
         Evento evento = eventoService.buscarDoOrganizador(eventoId, emailOrganizador);
-        validarHorario(dados, evento);
 
         Atividade atividade;
         if (dados.getId() == null) {
@@ -42,6 +41,7 @@ public class AtividadeService {
         } else {
             atividade = buscarDoOrganizador(dados.getId(), emailOrganizador);
         }
+        validarHorario(dados, atividade.getEvento());
 
         atividade.setTitulo(dados.getTitulo());
         atividade.setTipo(dados.getTipo());
