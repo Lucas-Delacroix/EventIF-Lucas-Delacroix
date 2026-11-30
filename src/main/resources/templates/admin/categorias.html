@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Categorias')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main class="container py-4">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <h1 class="h3 mb-4">Categorias</h1>
+
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h5" th:text="${categoria.id == null} ? 'Nova categoria' : 'Editar categoria'">Categoria</h2>
+                    <form th:action="@{/admin/categorias}" th:object="${categoria}" method="post" novalidate>
+                        <input type="hidden" th:field="*{id}">
+                        <div class="mb-3">
+                            <label for="nome" class="form-label">Nome</label>
+                            <input type="text" th:field="*{nome}" class="form-control" th:errorclass="is-invalid">
+                            <div class="invalid-feedback" th:errors="*{nome}"></div>
+                        </div>
+                        <button type="submit" class="btn btn-success">Salvar</button>
+                        <a th:href="@{/admin/categorias}" class="btn btn-outline-secondary">Cancelar</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <table class="table table-striped align-middle">
+                <thead>
+                <tr><th>Nome</th><th class="text-end">Ações</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="c : ${categorias}">
+                    <td th:text="${c.nome}">Nome</td>
+                    <td class="text-end">
+                        <a th:href="@{/admin/categorias/{id}/editar(id=${c.id})}" class="btn btn-sm btn-outline-primary">Editar</a>
+                        <form th:action="@{/admin/categorias/{id}/excluir(id=${c.id})}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('Excluir esta categoria?')">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${categorias.isEmpty()}">
+                    <td colspan="2" class="text-muted">Nenhuma categoria cadastrada.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>
