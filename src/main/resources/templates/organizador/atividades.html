@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Atividades')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main class="container py-4">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <a th:href="@{/organizador/eventos}" class="small">&larr; Meus eventos</a>
+    <div class="d-flex justify-content-between align-items-center my-3">
+        <div>
+            <h1 class="h3 m-0" th:text="${evento.titulo}">Evento</h1>
+            <span class="text-muted small"
+                  th:text="${#temporals.format(evento.dataInicio, 'dd/MM/yyyy')} + ' a ' + ${#temporals.format(evento.dataFim, 'dd/MM/yyyy')}">Período</span>
+        </div>
+        <a th:href="@{/organizador/eventos/{id}/atividades/nova(id=${evento.id})}" class="btn btn-success">Nova atividade</a>
+    </div>
+
+    <table class="table table-striped align-middle">
+        <thead>
+        <tr><th>Título</th><th>Tipo</th><th>Ministrante</th><th>Horário</th><th>CH</th><th>Vagas</th><th class="text-end">Ações</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="a : ${evento.atividades}">
+            <td th:text="${a.titulo}">Título</td>
+            <td th:text="${a.tipo}">Tipo</td>
+            <td th:text="${a.ministrante}">Ministrante</td>
+            <td th:text="${#temporals.format(a.inicio, 'dd/MM HH:mm')} + ' - ' + ${#temporals.format(a.fim, 'HH:mm')}">Horário</td>
+            <td th:text="${a.cargaHoraria} + 'h'">CH</td>
+            <td th:text="${a.vagasRestantes} + ' / ' + ${a.vagas}">Vagas</td>
+            <td class="text-end text-nowrap">
+                <a th:href="@{/organizador/atividades/{id}/inscritos(id=${a.id})}" class="btn btn-sm btn-outline-success">Inscritos</a>
+                <a th:href="@{/organizador/eventos/{e}/atividades/{id}/editar(e=${evento.id}, id=${a.id})}" class="btn btn-sm btn-outline-primary">Editar</a>
+                <form th:action="@{/organizador/eventos/{e}/atividades/{id}/excluir(e=${evento.id}, id=${a.id})}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                            onclick="return confirm('Excluir esta atividade e suas inscrições?')">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${evento.atividades.isEmpty()}">
+            <td colspan="7" class="text-muted">Nenhuma atividade cadastrada.</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>
