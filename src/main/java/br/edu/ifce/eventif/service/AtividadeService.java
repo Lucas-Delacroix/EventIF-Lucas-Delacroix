@@ -2,6 +2,7 @@ package br.edu.ifce.eventif.service;
 
 import br.edu.ifce.eventif.model.Atividade;
 import br.edu.ifce.eventif.model.Evento;
+import br.edu.ifce.eventif.model.Inscricao;
 import br.edu.ifce.eventif.repository.AtividadeRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -50,6 +51,7 @@ public class AtividadeService {
         atividade.setFim(dados.getFim());
         atividade.setCargaHoraria(dados.getCargaHoraria());
         atividade.setVagas(dados.getVagas());
+        promoverListaEspera(atividade);
         return atividadeRepository.save(atividade);
     }
 
@@ -58,6 +60,14 @@ public class AtividadeService {
         Atividade atividade = buscarDoOrganizador(id, emailOrganizador);
         atividade.getEvento().getAtividades().remove(atividade);
         atividadeRepository.delete(atividade);
+    }
+
+    public void promoverListaEspera(Atividade atividade) {
+        for (Inscricao inscricao : atividade.getInscricoes()) {
+            if (inscricao.isListaEspera() && atividade.getVagasRestantes() > 0) {
+                inscricao.setListaEspera(false);
+            }
+        }
     }
 
     private void validarHorario(Atividade atividade, Evento evento) {

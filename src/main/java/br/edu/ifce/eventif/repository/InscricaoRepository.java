@@ -8,7 +8,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 public interface InscricaoRepository extends JpaRepository<Inscricao, Long> {
 
@@ -16,8 +15,6 @@ public interface InscricaoRepository extends JpaRepository<Inscricao, Long> {
 
     boolean existsByUsuarioAndAtividadeInicioLessThanAndAtividadeFimGreaterThan(
             Usuario usuario, LocalDateTime fim, LocalDateTime inicio);
-
-    Optional<Inscricao> findFirstByAtividadeAndListaEsperaTrueOrderByDataHoraAsc(Atividade atividade);
 
     List<Inscricao> findByUsuarioOrderByAtividadeInicioAsc(Usuario usuario);
 

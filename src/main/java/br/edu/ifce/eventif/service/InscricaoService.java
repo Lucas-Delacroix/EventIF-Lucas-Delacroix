@@ -70,13 +70,9 @@ public class InscricaoService {
             throw new RegraNegocioException("O cancelamento só é permitido antes do início da atividade.");
         }
 
-        boolean liberouVaga = !inscricao.isListaEspera();
         atividade.getInscricoes().remove(inscricao);
         inscricaoRepository.delete(inscricao);
-
-        if (liberouVaga) {
-            promoverPrimeiroDaListaEspera(atividade);
-        }
+        atividadeService.promoverListaEspera(atividade);
     }
 
     public List<Inscricao> listarDoParticipante(String emailParticipante) {
@@ -96,11 +92,6 @@ public class InscricaoService {
             boolean marcado = idsPresentes.contains(inscricao.getId());
             inscricao.setPresente(marcado && !inscricao.isListaEspera());
         }
-    }
-
-    private void promoverPrimeiroDaListaEspera(Atividade atividade) {
-        inscricaoRepository.findFirstByAtividadeAndListaEsperaTrueOrderByDataHoraAsc(atividade)
-                .ifPresent(proxima -> proxima.setListaEspera(false));
     }
 
     private Inscricao buscarPorId(Long id) {
