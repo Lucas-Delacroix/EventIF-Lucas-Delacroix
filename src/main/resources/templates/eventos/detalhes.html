@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Evento')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main class="container py-4">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <a th:href="@{/}" class="small">&larr; Eventos</a>
+
+    <div class="my-3">
+        <span class="badge text-bg-success" th:text="${evento.categoria.nome}">Categoria</span>
+        <span class="badge text-bg-secondary" th:text="${evento.status}">STATUS</span>
+        <h1 class="h2 mt-2" th:text="${evento.titulo}">Título</h1>
+        <p class="text-muted mb-1">
+            <span th:text="${evento.local}">Local</span> &middot;
+            <span th:text="${#temporals.format(evento.dataInicio, 'dd/MM/yyyy')} + ' a ' + ${#temporals.format(evento.dataFim, 'dd/MM/yyyy')}">Período</span>
+        </p>
+        <p class="text-muted small">Organização: <span th:text="${evento.organizador.nome}">Organizador</span></p>
+        <p th:text="${evento.descricao}">Descrição</p>
+    </div>
+
+    <h2 class="h4">Atividades</h2>
+    <table class="table table-striped align-middle">
+        <thead>
+        <tr><th>Atividade</th><th>Tipo</th><th>Ministrante</th><th>Horário</th><th>CH</th><th>Vagas restantes</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="a : ${evento.atividades}">
+            <td th:text="${a.titulo}">Título</td>
+            <td th:text="${a.tipo}">Tipo</td>
+            <td th:text="${a.ministrante}">Ministrante</td>
+            <td th:text="${#temporals.format(a.inicio, 'dd/MM HH:mm')} + ' - ' + ${#temporals.format(a.fim, 'HH:mm')}">Horário</td>
+            <td th:text="${a.cargaHoraria} + 'h'">CH</td>
+            <td th:text="${a.vagasRestantes > 0} ? ${a.vagasRestantes} : 'Esgotadas'">Vagas</td>
+            <td class="text-end"></td>
+        </tr>
+        <tr th:if="${evento.atividades.isEmpty()}">
+            <td colspan="7" class="text-muted">Nenhuma atividade cadastrada.</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

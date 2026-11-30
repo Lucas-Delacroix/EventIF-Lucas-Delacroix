@@ -5,6 +5,10 @@ import br.edu.ifce.eventif.model.Evento;
 import br.edu.ifce.eventif.model.StatusEvento;
 import br.edu.ifce.eventif.model.Usuario;
 import br.edu.ifce.eventif.repository.EventoRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
@@ -15,6 +19,8 @@ import java.util.List;
 
 @Service
 public class EventoService {
+
+    private static final int EVENTOS_POR_PAGINA = 6;
 
     private final EventoRepository eventoRepository;
     private final CategoriaService categoriaService;
@@ -31,6 +37,22 @@ public class EventoService {
     public Evento buscarPorId(Long id) {
         return eventoRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Evento não encontrado."));
+    }
+
+    public Page<Evento> listarPublicados(Long categoriaId, int pagina) {
+        Pageable pageable = PageRequest.of(pagina, EVENTOS_POR_PAGINA, Sort.by("dataInicio"));
+        if (categoriaId == null) {
+            return eventoRepository.findByStatus(StatusEvento.PUBLICADO, pageable);
+        }
+        return eventoRepository.findByStatusAndCategoriaId(StatusEvento.PUBLICADO, categoriaId, pageable);
+    }
+
+    public Evento buscarVisivelAoPublico(Long id) {
+        Evento evento = buscarPorId(id);
+        if (evento.getStatus() == StatusEvento.RASCUNHO) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Evento não encontrado.");
+        }
+        return evento;
     }
 
     public Evento buscarDoOrganizador(Long id, String emailOrganizador) {
