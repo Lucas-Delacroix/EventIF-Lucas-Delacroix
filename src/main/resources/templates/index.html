@@ -13,7 +13,7 @@
                 <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nome}"
                         th:selected="${c.id == categoriaId}">Categoria</option>
             </select>
-            <button type="submit" class="btn btn-outline-success">Filtrar</button>
+            <button type="submit" class="btn btn-outline-primary">Filtrar</button>
         </form>
     </div>
 
@@ -21,14 +21,14 @@
         <div class="col-md-6 col-lg-4" th:each="e : ${eventos.content}">
             <div class="card h-100">
                 <div class="card-body">
-                    <span class="badge text-bg-success mb-2" th:text="${e.categoria.nome}">Categoria</span>
+                    <span class="badge text-bg-primary mb-2" th:text="${e.categoria.nome}">Categoria</span>
                     <h2 class="h5 card-title" th:text="${e.titulo}">Título</h2>
                     <p class="card-text text-muted small mb-1" th:text="${e.local}">Local</p>
                     <p class="card-text small"
                        th:text="${#temporals.format(e.dataInicio, 'dd/MM/yyyy')} + ' a ' + ${#temporals.format(e.dataFim, 'dd/MM/yyyy')}">Período</p>
                 </div>
                 <div class="card-footer bg-white border-0">
-                    <a th:href="@{/eventos/{id}(id=${e.id})}" class="btn btn-success btn-sm">Ver detalhes</a>
+                    <a th:href="@{/eventos/{id}(id=${e.id})}" class="btn btn-primary btn-sm">Ver detalhes</a>
                 </div>
             </div>
         </div>

@@ -9,7 +9,7 @@
     <a th:href="@{/}" class="small">&larr; Eventos</a>
 
     <div class="my-3">
-        <span class="badge text-bg-success" th:text="${evento.categoria.nome}">Categoria</span>
+        <span class="badge text-bg-primary" th:text="${evento.categoria.nome}">Categoria</span>
         <span class="badge text-bg-secondary" th:text="${evento.status}">STATUS</span>
         <h1 class="h2 mt-2" th:text="${evento.titulo}">Título</h1>
         <p class="text-muted mb-1">
@@ -37,10 +37,10 @@
                 <div th:if="${evento.status.name() == 'PUBLICADO' and #temporals.createNow().isBefore(a.inicio)}">
                     <form sec:authorize="hasRole('PARTICIPANTE')"
                           th:action="@{/inscricoes/atividade/{id}(id=${a.id})}" method="post">
-                        <button type="submit" class="btn btn-sm btn-success"
+                        <button type="submit" class="btn btn-sm btn-primary"
                                 th:text="${a.vagasRestantes > 0} ? 'Inscrever-se' : 'Entrar na lista de espera'">Inscrever-se</button>
                     </form>
-                    <a sec:authorize="isAnonymous()" th:href="@{/login}" class="btn btn-sm btn-outline-success">Entre para se inscrever</a>
+                    <a sec:authorize="isAnonymous()" th:href="@{/login}" class="btn btn-sm btn-outline-primary">Entre para se inscrever</a>
                 </div>
             </td>
         </tr>

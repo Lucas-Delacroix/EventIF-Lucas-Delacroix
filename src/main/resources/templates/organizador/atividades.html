@@ -12,7 +12,7 @@
             <span class="text-muted small"
                   th:text="${#temporals.format(evento.dataInicio, 'dd/MM/yyyy')} + ' a ' + ${#temporals.format(evento.dataFim, 'dd/MM/yyyy')}">Período</span>
         </div>
-        <a th:href="@{/organizador/eventos/{id}/atividades/nova(id=${evento.id})}" class="btn btn-success">Nova atividade</a>
+        <a th:href="@{/organizador/eventos/{id}/atividades/nova(id=${evento.id})}" class="btn btn-primary">Nova atividade</a>
     </div>
 
     <table class="table table-striped align-middle">
@@ -28,7 +28,7 @@
             <td th:text="${a.cargaHoraria} + 'h'">CH</td>
             <td th:text="${a.vagasRestantes} + ' / ' + ${a.vagas}">Vagas</td>
             <td class="text-end text-nowrap">
-                <a th:href="@{/organizador/atividades/{id}/inscritos(id=${a.id})}" class="btn btn-sm btn-outline-success">Inscritos</a>
+                <a th:href="@{/organizador/atividades/{id}/inscritos(id=${a.id})}" class="btn btn-sm btn-outline-primary">Inscritos</a>
                 <a th:href="@{/organizador/eventos/{e}/atividades/{id}/editar(e=${evento.id}, id=${a.id})}" class="btn btn-sm btn-outline-primary">Editar</a>
                 <form th:action="@{/organizador/eventos/{e}/atividades/{id}/excluir(e=${evento.id}, id=${a.id})}" method="post" class="d-inline">
                     <button type="submit" class="btn btn-sm btn-outline-danger"

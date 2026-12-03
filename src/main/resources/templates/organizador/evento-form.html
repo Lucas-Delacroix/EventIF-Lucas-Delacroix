@@ -43,7 +43,7 @@
                 <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nome}">Categoria</option>
             </select>
         </div>
-        <button type="submit" class="btn btn-success">Salvar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button>
         <a th:href="@{/organizador/eventos}" class="btn btn-outline-secondary">Cancelar</a>
     </form>
 </main>
