@@ -5,7 +5,7 @@ Sistema web para divulgar eventos acadêmicos, receber inscrições em atividade
 Trabalho final da disciplina **Tópicos em Java para a Web** - IFCE Campus Fortaleza.
 
 - **Integrante:** Lucas Delacroix
-- **Vídeo:** _(adicionar link)_
+- **Vídeo:** https://www.youtube.com/watch?v=pYOEaghF_YY
 
 ## Tecnologias
 
